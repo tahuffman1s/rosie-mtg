@@ -71,7 +71,7 @@ impl Default for UreqTransport {
             .user_agent(concat!(
                 "rosie-mtg/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/tahuffman1s/rosie-apps)"
+                " (+https://github.com/tahuffman1s/rosie-mtg)"
             ))
             .timeout_connect(Duration::from_secs(10))
             .timeout_read(Duration::from_secs(20))

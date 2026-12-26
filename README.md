@@ -85,7 +85,7 @@ seeded from `/dev/urandom`, without modulo bias.
 [Scryfall](https://scryfall.com/docs/api): `GET api.scryfall.com/cards/search` and
 `/cards/:id/rulings` over HTTPS, pictures from the addresses in the card object
 (`cards.scryfall.io`, the `large` JPEG, 672x936), symbols from `svgs.scryfall.io/card-symbols/`. As Scryfall asks: a `User-Agent`
-(`rosie-mtg/<version> (+https://github.com/tahuffman1s/rosie-apps)`) and an `Accept` header on
+(`rosie-mtg/<version> (+https://github.com/tahuffman1s/rosie-mtg)`) and an `Accept` header on
 every request, at least 120 ms between API requests (they ask for 50 to 100), recent cards and pictures kept on
 the device, card pictures shown whole and unaltered apart from the panel's greys, and no
 paywall. One search is one request; a card's picture is fetched when you open the card, its rulings
@@ -116,45 +116,45 @@ through a temporary file; a missing or unreadable file is ignored.
 From the simulator (`MTG_DEMO=<scene>`, scripts in `sim/`). The card screens are real answers
 from Scryfall (`MTG_DEMO=live:<query>`).
 
-![life](../../docs/screenshots/mtg-life.png)
-![collection](../../docs/screenshots/mtg-collection.png)
-![filter](../../docs/screenshots/mtg-filter.png)
-![import](../../docs/screenshots/mtg-import.png)
-![life3](../../docs/screenshots/mtg-life3.png)
-![life2](../../docs/screenshots/mtg-life2.png)
-![portrait](../../docs/screenshots/mtg-portrait.png)
-![player](../../docs/screenshots/mtg-player.png)
-![log](../../docs/screenshots/mtg-log.png)
-![setup](../../docs/screenshots/mtg-setup.png)
-![d6](../../docs/screenshots/mtg-d6.png)
-![2d6](../../docs/screenshots/mtg-2d6.png)
-![d20](../../docs/screenshots/mtg-d20.png)
-![4d8](../../docs/screenshots/mtg-4d8.png)
-![10d6](../../docs/screenshots/mtg-10d6.png)
-![3d12](../../docs/screenshots/mtg-3d12.png)
-![coin](../../docs/screenshots/mtg-coin.png)
-![first](../../docs/screenshots/mtg-first.png)
-![typing](../../docs/screenshots/mtg-typing.png)
-![results](../../docs/screenshots/mtg-results.png)
-![recent](../../docs/screenshots/mtg-recent.png)
-![card](../../docs/screenshots/mtg-card.png)
-![faces](../../docs/screenshots/mtg-faces.png)
-![walker](../../docs/screenshots/mtg-walker.png)
-![symbols](../../docs/screenshots/mtg-symbols.png)
-![image](../../docs/screenshots/mtg-image.png)
-![rulings](../../docs/screenshots/mtg-rulings.png)
-![info](../../docs/screenshots/mtg-info.png)
-![glossary](../../docs/screenshots/mtg-glossary.png)
-![glossary-search](../../docs/screenshots/mtg-glossary-search.png)
-![glossary-card](../../docs/screenshots/mtg-glossary-card.png)
-![nomatch](../../docs/screenshots/mtg-nomatch.png)
-![offline](../../docs/screenshots/mtg-offline.png)
+![life](docs/screenshots/mtg-life.png)
+![collection](docs/screenshots/mtg-collection.png)
+![filter](docs/screenshots/mtg-filter.png)
+![import](docs/screenshots/mtg-import.png)
+![life3](docs/screenshots/mtg-life3.png)
+![life2](docs/screenshots/mtg-life2.png)
+![portrait](docs/screenshots/mtg-portrait.png)
+![player](docs/screenshots/mtg-player.png)
+![log](docs/screenshots/mtg-log.png)
+![setup](docs/screenshots/mtg-setup.png)
+![d6](docs/screenshots/mtg-d6.png)
+![2d6](docs/screenshots/mtg-2d6.png)
+![d20](docs/screenshots/mtg-d20.png)
+![4d8](docs/screenshots/mtg-4d8.png)
+![10d6](docs/screenshots/mtg-10d6.png)
+![3d12](docs/screenshots/mtg-3d12.png)
+![coin](docs/screenshots/mtg-coin.png)
+![first](docs/screenshots/mtg-first.png)
+![typing](docs/screenshots/mtg-typing.png)
+![results](docs/screenshots/mtg-results.png)
+![recent](docs/screenshots/mtg-recent.png)
+![card](docs/screenshots/mtg-card.png)
+![faces](docs/screenshots/mtg-faces.png)
+![walker](docs/screenshots/mtg-walker.png)
+![symbols](docs/screenshots/mtg-symbols.png)
+![image](docs/screenshots/mtg-image.png)
+![rulings](docs/screenshots/mtg-rulings.png)
+![info](docs/screenshots/mtg-info.png)
+![glossary](docs/screenshots/mtg-glossary.png)
+![glossary-search](docs/screenshots/mtg-glossary-search.png)
+![glossary-card](docs/screenshots/mtg-glossary-card.png)
+![nomatch](docs/screenshots/mtg-nomatch.png)
+![offline](docs/screenshots/mtg-offline.png)
 
 Regenerate one:
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) MTG_DEMO=life \
-  ROSIE_SIM_SCRIPT=apps/mtg/sim/life.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-mtg
+  ROSIE_SIM_SCRIPT=sim/life.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-mtg
 ```
 
 Scenes without `live:` read `tests/fixtures` and never use the network. `live:<query>` scenes
@@ -195,3 +195,10 @@ ManaBox's export columns; no export from a real ManaBox account has been importe
 `game` (the table and its log), `dice`, `collection` (ManaBox CSV import, filter), `glossary` (keywords), `scryfall` (addresses, card model, parsing), `net` (transport,
 worker thread, picture cache), `ui` (state and messages; `views` the screens; `widgets` the
 player panel, dice and mana symbols drawn by hand; `demo` scenes).
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

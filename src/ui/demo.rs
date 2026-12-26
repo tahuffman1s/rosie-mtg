@@ -75,7 +75,7 @@ impl Transport for CurlTransport {
         let ua = concat!(
             "rosie-mtg/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/tahuffman1s/rosie-apps)"
+            " (+https://github.com/tahuffman1s/rosie-mtg)"
         );
         let out = std::process::Command::new("curl")
             .args([

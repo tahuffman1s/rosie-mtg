@@ -1,9 +1,9 @@
 [package]
 name = "rosie-mtg"
 version = "0.3.4"
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/tahuffman1s/rosie-mtg"
 description = "Magic: The Gathering companion for Rosie: life counter, dice, Scryfall card lookup"
 
 [lib]
@@ -14,7 +14,7 @@ name = "mtg"
 path = "src/main.rs"
 
 [dependencies]
-rosie-app.workspace = true
+rosie-app = { git = "https://github.com/tahuffman1s/rosie", rev = "f7861f5" }
 # Same HTTPS stack as Rosie's store and updater (rustls + webpki-roots, certificates verified).
 ureq = { version = "2", default-features = false, features = ["tls"] }
 serde = { version = "1", features = ["derive"] }
@@ -24,3 +24,10 @@ jpeg-decoder = { version = "0.3", default-features = false }
 
 [dev-dependencies]
 tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
