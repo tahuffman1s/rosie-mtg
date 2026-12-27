@@ -1,6 +1,6 @@
 [package]
 name = "rosie-mtg"
-version = "0.3.6"
+version = "0.3.7"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/tahuffman1s/rosie-mtg"
@@ -14,7 +14,7 @@ name = "mtg"
 path = "src/main.rs"
 
 [dependencies]
-rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "eac97b2974d1" }
+rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "2141b4f5381c" }
 # Same HTTPS stack as Rosie's store and updater (rustls + webpki-roots, certificates verified).
 ureq = { version = "2", default-features = false, features = ["tls"] }
 serde = { version = "1", features = ["derive"] }
